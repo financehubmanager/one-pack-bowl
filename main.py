@@ -33,6 +33,14 @@ def main():
     with open(path, "wb") as f:
         f.write(data)
     os.chmod(path, 0o644)
+    # Self-verify: read the file back and confirm it is exactly what was
+    # intended, inside the gate (1-1000 characters, not only whitespace).
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != data:
+        raise SystemExit("entry.txt does not match ENTRY")
+    if not 1 <= len(ENTRY) <= 1000 or not ENTRY.strip():
+        raise SystemExit("entry length outside the 1-1000 character gate")
 
 
 if __name__ == "__main__":
